@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Dumbass Danav </title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e7,#ffe9f3);
+min-height:100vh;
+overflow-x:hidden;
+overflow-y:auto;
+}
+
+.screen{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+transition:.8s;
+overflow-y:auto;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:scale(.9);
+}
+
+h1{
+font-size:clamp(2rem,5vw,3.5rem);
+color:#ff4d88;
+margin-bottom:20px;
+}
+
+
+p{
+font-size:clamp(1rem,2.5vw,1.25rem);
+max-width:700px;
+width:100%;
+color:#444;
+line-height:1.7;
+padding:0 10px;
+}
+
+button{
+padding:14px 30px;
+border:none;
+border-radius:40px;
+background:#ff4d88;
+color:white;
+font-size:1rem;
+cursor:pointer;
+margin-top:20px;
+transition:.3s;
+max-width:90%;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#counter{
+font-size:2rem;
+margin-top:20px;
+color:#ff4d88;
+min-height:60px;
+}
+
+.music-btn{
+position:fixed;
+top:15px;
+right:15px;
+z-index:1000;
+}
+
+.collectible{
+position:fixed;
+font-size:clamp(40px,8vw,80px);
+cursor:pointer;
+z-index:99999;
+user-select:none;
+animation:bounceBike 1.2s infinite;
+}
+
+@keyframes bounceBike{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-12px);
+}
+}
+
+#typewriter{
+font-size:clamp(1rem,2.7vw,1.4rem);
+max-width:850px;
+width:95%;
+min-height:250px;
+max-height:60vh;
+overflow-y:auto;
+padding:20px;
+color:#444;
+line-height:1.8;
+background:rgba(255,255,255,.4);
+border-radius:20px;
+backdrop-filter:blur(10px);
+overflow-wrap:anywhere;
+}
+
+.hero-gif{
+    width:120px;
+    height:auto;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+.final-heart{
+font-size:120px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.15);
+}
+}
+
+.floating-heart{
+position:fixed;
+pointer-events:none;
+animation:floatUp 8s linear forwards;
+z-index:1;
+}
+
+@keyframes floatUp{
+from{
+transform:translateY(0);
+opacity:0.8;
+}
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+#yesBtn{
+background:#ff4d88;
+}
+
+#noBtn{
+background:#888;
+position:fixed;
+z-index:9999;
+}
+
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="btd.mp4" type="audio/mpeg">
+</audio>
+
+
+<!-- SCREEN 1 -->
+
+<div class="screen" id="screen1">
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzYwZGV0YzduMTdjdWRtM3hpM2R6eWcyN2E3c3N0bnpkNjY1OTRpMiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/98MaHVwJOmWMz4cz1K/giphy.gif" alt="sad GIF" class="hero-gif">
+<h1>Sorry Dumbass Danav :( </h1>
+
+<p>
+Just go with the flow thing turned into friendship again. <br>
+Someone was such an idiot that they made an entire website
+instead of sending a normal apology text.
+</p>
+
+<button onclick="startExperience()">
+Continue ❤️
+</button>
+
+</div>
+
+<!-- SCREEN 2 -->
+
+<div class="screen hidden" id="screen2">
+
+<h1>Danav's Aprilia 457 </h1>
+
+<p>
+Collect 5 Aprilia 457 to unlock the message.
+</p>
+
+<div id="counter">
+0 / 5 🏍️
+</div>
+
+</div>
+
+<!-- SCREEN 3 -->
+
+<div class="screen hidden" id="screen3">
+
+<h1>Message Unlocked 😝</h1>
+
+<div id="typewriter"></div>
+
+<button id="continueBtn"
+style="display:none;"
+onclick="nextScreen('screen3','screen4')">
+Continue
+</button>
+
+</div>
+
+<!-- SCREEN 4 -->
+
+<div class="screen hidden" id="screen4">
+
+<div class="final-heart">❤️</div>
+
+<h1>One Last Thing</h1>
+
+<p style="margin-top:20px;">
+If you forgive me dm me 5 bike emojis<br>
+I hope I'm the only babygirl in your life (iykyk) ;)<br>
+Aside from all these jokes I'm actually wery sorry<br><br>
+
+I know what you felt like at the moment but my anger got the best of me :(.<br><br>
+
+I really hope you forgive me, I didn't mean what I said.
+<br><br>
+
+Please maaf krdo
+</p>
+
+<div style="margin-top:25px; display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
+<button id="yesBtn">
+I Forgive You :)
+</button>
+
+<button id="noBtn">
+No 😤
+</button>
+</div>
+
+</div>
+
+<script>
+
+let collected = 0;
+let musicPlaying = false;
+
+function startExperience(){
+
+    const music = document.getElementById("music");
+
+    music.volume = 0.5;
+
+    music.play();
+
+    nextScreen("screen1","screen2");
+}
+
+function toggleMusic(){
+
+const music = document.getElementById("music");
+
+if(!musicPlaying){
+music.play();
+musicPlaying = true;
+}
+else{
+music.pause();
+musicPlaying = false;
+}
+}
+
+function nextScreen(current,next){
+
+document.getElementById(current).classList.add("hidden");
+document.getElementById(next).classList.remove("hidden");
+
+if(next==="screen2"){
+startBikeGame();
+}
+
+if(next==="screen3"){
+startTypewriter();
+}
+}
+
+function startBikeGame(){
+
+collected = 0;
+
+for(let i=0;i<5;i++){
+
+const bike = document.createElement("div");
+
+bike.className = "collectible";
+bike.innerHTML = "🏍️";
+
+bike.style.left = (Math.random()*70+10)+"vw";
+bike.style.top = (Math.random()*60+15)+"vh";
+
+bike.onclick = function(){
+
+collected++;
+
+bike.remove();
+
+const messages = [
+"Nice 😎",
+"Found one!",
+"Danav lost another bike.",
+"Vroom 🏍️",
+"Good job ❤️"
+];
+
+document.getElementById("counter").innerHTML =
+collected + " / 5 🏍️<br><small>" +
+messages[Math.floor(Math.random()*messages.length)] +
+"</small>";
+
+if(collected >= 5){
+
+setTimeout(()=>{
+nextScreen("screen2","screen3");
+},800);
+
+}
+};
+
+document.body.appendChild(bike);
+}
+}
+
+function startTypewriter(){
+
+const text =
+"I know I have said something so wrong that you had to put this just go with the flow thing into just friendship.\n\n" +
+"But I really mean it that i never had any intention to hurt you.\n\n" +
+"Can we just go back where we were?\n\n" +
+"I just never wanted us to get into a  misunderstanding but...\n\n" +
+"What i said was really really very mean.\n\n" +
+"Can we just go back with the flow again?\n\n" +
+"and can we just put our nicknames back..?\n\n" +
+"I am really sorry..... Please maaf krdo malik\n\n" +
+"I'm sorry :(";
+
+let i = 0;
+
+const speed = 45;
+
+const box = document.getElementById("typewriter");
+
+box.innerHTML = "";
+
+function type(){
+
+if(i < text.length){
+
+if(text.charAt(i) === "\n"){
+box.innerHTML += "<br>";
+}
+else{
+box.innerHTML += text.charAt(i);
+}
+
+    // keep the typewriter box scrolled to the bottom as text is added
+    box.scrollTop = box.scrollHeight;
+
+i++;
+
+setTimeout(type,speed);
+}
+else{
+document.getElementById("continueBtn").style.display="inline-block";
+}
+}
+
+type();
+}
+
+/* Floating hearts background */
+
+setInterval(()=>{
+
+const heart = document.createElement("div");
+
+heart.className = "floating-heart";
+heart.innerHTML = Math.random() > 0.5 ? "💕" : "❤️";
+
+heart.style.left = Math.random()*100 + "vw";
+heart.style.bottom = "-50px";
+heart.style.fontSize = (15 + Math.random()*25) + "px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},500);
+
+/* Forgive button */
+
+document.getElementById("yesBtn").onclick = ()=>{
+
+for(let i=0;i<100;i++){
+
+const heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+heart.style.fontSize="30px";
+heart.style.pointerEvents="none";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},3000);
+}
+
+document.querySelector("#screen4 h1").innerHTML =
+"YAY ❤️";
+
+document.querySelector("#screen4 p").innerHTML =
+"Thank you for giving me another chance, Dumbass Danav. ❤️";
+
+/* Hide both buttons */
+
+document.querySelector("#screen4 h1").innerHTML =
+"YAY ❤️";
+
+document.querySelector("#screen4 p").innerHTML =
+"Thank you for giving me another chance, Dumbass Danav. ❤️";
+document.getElementById("noBtn").style.display = "none";
+};
+/* Runaway No Button */
+
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton(){
+
+const x = Math.random() * (window.innerWidth - 120);
+const y = Math.random() * (window.innerHeight - 60);
+
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+}
+
+moveNoButton(); // random starting position
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+</script>
+
+</body>
+</html>
